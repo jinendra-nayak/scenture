@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw source assets (large originals; optimised copies live in public/)
+/scenture data/
+/logo/
+!.env.example
+
+# source business documents (brand docs, pricing, founder message): keep local, not in the deployed repo
+/scenture doc/
+
+# python (scripts/prepare-assets.py)
+__pycache__/
+*.pyc
+
+# local tooling output
+/.playwright-mcp/

@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Scenture palette: sage is taken from the logo, the rest from the brief */
+  --color-ivory: #f7f2e8;
+  --color-cream: #efe7d6;
+  --color-sand: #d9cbb0;
+  --color-bark: #5b4636;
+  --color-ink: #26231f;
+  --color-clay: #b8623f;
+  --color-gold: #b58e4b;
+  --color-sage: #818e70;
+  --color-sage-deep: #586448;
+  --color-mute: #7a7165;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f7f2e8;
+  --foreground: #26231f;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+::selection { background: #818e70; color: #f7f2e8; }
+:focus-visible { outline: 2px solid var(--color-sage-deep); outline-offset: 3px; }
+
+.font-display { font-family: var(--font-display), Georgia, serif; font-variant-numeric: lining-nums; }
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+/* editorial headline scale */
+.h-hero, .h-section, .h-card { font-variant-numeric: lining-nums; }
+.h-hero { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 0.98; font-size: clamp(3.1rem, 9.2vw, 7.6rem); }
+.h-section { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.04; font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
+.h-card { font-family: var(--font-display), Georgia, serif; font-weight: 600; line-height: 1.1; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+}
+
+/* hide scrollbars on horizontal rails */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[fadeUp"] { animation: none !important; }
+}
+
+/* iOS Safari zooms into any form control under 16px on focus; keep them at 16px on phones/tablets. */
+@media (max-width: 1023px) {
+  input:not([type="radio"]):not([type="checkbox"]), select, textarea { font-size: 16px !important; }
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Retire the classic scrollbar: progress is shown by the line at the top of the page. */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { display: none; }
+
+/* iPhone landscape: keep content clear of the notch / Dynamic Island and rounded corners. */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }

@@ -1,0 +1,363 @@
+{
+ "bubble-candle": [
+  {
+   "src": "/products/bubble-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/bubble-candle/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/bubble-candle/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/bubble-candle/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/bubble-candle/05.jpg",
+   "width": 1097,
+   "height": 1800
+  }
+ ],
+ "coconut-candle": [
+  {
+   "src": "/products/coconut-candle/01.jpg",
+   "width": 1246,
+   "height": 1800
+  },
+  {
+   "src": "/products/coconut-candle/02.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/coconut-candle/03.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/coconut-candle/04.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/coconut-candle/05.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/coconut-candle/06.jpg",
+   "width": 1800,
+   "height": 1350
+  }
+ ],
+ "drift-cloud": [
+  {
+   "src": "/products/drift-cloud/01.jpg",
+   "width": 941,
+   "height": 1800
+  },
+  {
+   "src": "/products/drift-cloud/02.jpg",
+   "width": 810,
+   "height": 1800
+  },
+  {
+   "src": "/products/drift-cloud/03.jpg",
+   "width": 1743,
+   "height": 1800
+  },
+  {
+   "src": "/products/drift-cloud/04.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/drift-cloud/05.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "eternal-rose": [
+  {
+   "src": "/products/eternal-rose/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/eternal-rose/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/eternal-rose/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/eternal-rose/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/eternal-rose/05.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "golden-glow": [
+  {
+   "src": "/products/golden-glow/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/golden-glow/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/golden-glow/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/golden-glow/04.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "lavender-dream": [
+  {
+   "src": "/products/lavender-dream/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/lavender-dream/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/lavender-dream/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/lavender-dream/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/lavender-dream/05.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/lavender-dream/06.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "modak-candle": [
+  {
+   "src": "/products/modak-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/modak-candle/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/modak-candle/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/modak-candle/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/modak-candle/05.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/modak-candle/06.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "pillar-candle": [
+  {
+   "src": "/products/pillar-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/pillar-candle/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/pillar-candle/03.jpg",
+   "width": 1440,
+   "height": 1800
+  }
+ ],
+ "tealight-candle": [
+  {
+   "src": "/products/tealight-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/tealight-candle/02.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/tealight-candle/03.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/tealight-candle/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/tealight-candle/05.jpg",
+   "width": 1800,
+   "height": 1350
+  },
+  {
+   "src": "/products/tealight-candle/06.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "treelyn-candle": [
+  {
+   "src": "/products/treelyn-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/treelyn-candle/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/treelyn-candle/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/treelyn-candle/04.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "winter-reindeer-light-candle": [
+  {
+   "src": "/products/winter-reindeer-light-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/winter-reindeer-light-candle/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/winter-reindeer-light-candle/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/winter-reindeer-light-candle/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/winter-reindeer-light-candle/05.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/winter-reindeer-light-candle/06.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ],
+ "yin-yang-candle": [
+  {
+   "src": "/products/yin-yang-candle/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/yin-yang-candle/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/yin-yang-candle/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/yin-yang-candle/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/yin-yang-candle/05.jpg",
+   "width": 1800,
+   "height": 1350
+  }
+ ],
+ "you-make-my-heart-melt": [
+  {
+   "src": "/products/you-make-my-heart-melt/01.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/you-make-my-heart-melt/02.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/you-make-my-heart-melt/03.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/you-make-my-heart-melt/04.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/you-make-my-heart-melt/05.jpg",
+   "width": 1350,
+   "height": 1800
+  },
+  {
+   "src": "/products/you-make-my-heart-melt/06.jpg",
+   "width": 1350,
+   "height": 1800
+  }
+ ]
+}

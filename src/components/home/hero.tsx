@@ -24,7 +24,7 @@ export function Hero() {
           </p>
           <div className="mt-10 flex flex-col gap-3 animate-[fadeUp_1.1s_0.55s_both] sm:flex-row">
             <ButtonLink href="/shop">Shop collection</ButtonLink>
-            <WhatsAppChatLink variant="outline">Order on WhatsApp</WhatsAppChatLink>
+            <WhatsAppChatLink variant="outline">Chat on WhatsApp</WhatsAppChatLink>
           </div>
           <p className="mt-10 border-t border-ink/15 pt-6 text-[0.75rem] uppercase tracking-[0.22em] text-mute animate-[fadeUp_1.1s_0.7s_both]">
             Hand-poured · Natural wax · Customizable

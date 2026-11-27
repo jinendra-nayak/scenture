@@ -11,13 +11,15 @@ export function createLocalStore<T>(key: string, empty: T, validate: (v: unknown
   const listeners = new Set<() => void>();
   let rawCache: string | null = null;
   let valueCache: T = empty;
+  let memory: { value: T } | null = null; // used only when storage rejects a write
 
   function read(): T {
+    if (memory) return memory.value;
     let raw: string | null = null;
     try {
       raw = window.localStorage.getItem(key);
     } catch {
-      return empty; // private mode / blocked storage: behave as an empty, in-memory-less store
+      return empty; // private mode / blocked storage
     }
     if (raw === rawCache) return valueCache; // keep snapshot identity stable
     rawCache = raw;
@@ -33,8 +35,9 @@ export function createLocalStore<T>(key: string, empty: T, validate: (v: unknown
   function write(next: T) {
     try {
       window.localStorage.setItem(key, JSON.stringify(next));
+      memory = null;
     } catch {
-      /* storage unavailable: nothing to persist */
+      memory = { value: next }; // storage unavailable: lasts until the page is reloaded
     }
     listeners.forEach((l) => l());
   }

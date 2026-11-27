@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { Trash2 } from "lucide-react";
 import type { ResolvedLine } from "@/lib/cart";
 import { NOTE_MAX } from "@/lib/cart";
 import { cartActions } from "@/lib/cart-store";
 import { rupees } from "@/lib/format";
+import { AnimatedPrice } from "@/components/ui/animated-price";
 import { QtyStepper } from "./qty-stepper";
 
 export function CartLineItem({ r, onNavigate, size = "sm" }: { r: ResolvedLine; onNavigate?: () => void; size?: "sm" | "lg" }) {
@@ -16,7 +18,13 @@ export function CartLineItem({ r, onNavigate, size = "sm" }: { r: ResolvedLine; 
   const thumb = size === "lg" ? "w-28 sm:w-32" : "w-20";
   const detail = [product.variants.length > 1 ? variant.label : null, line.fragrance ?? product.fragrance].filter(Boolean).join(" · ");
   return (
-    <li className="flex gap-4 border-b border-ink/10 py-5 first:pt-0 last:border-b-0">
+    <motion.li
+      layout="position"
+      initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -40, height: 0, paddingTop: 0, paddingBottom: 0, overflow: "hidden" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="flex gap-4 border-b border-ink/10 py-5 first:pt-0 last:border-b-0"
+    >
       <Link href={`/products/${product.slug}`} onClick={onNavigate} className={`relative aspect-[4/5] shrink-0 self-start overflow-hidden bg-sand ${thumb}`}>
         {img && <Image src={img.src} alt={img.alt} fill sizes="128px" className="object-cover" />}
       </Link>
@@ -34,7 +42,7 @@ export function CartLineItem({ r, onNavigate, size = "sm" }: { r: ResolvedLine; 
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <QtyStepper value={line.qty} onChange={(n) => cartActions.setQty(key, n)} min={0} label={`Quantity for ${product.name}`} />
-          <p className="text-base text-ink">{rupees(total)}</p>
+          <AnimatedPrice value={total} className="text-base text-ink" />
         </div>
 
         <details className="group mt-1" open={!!line.note}>
@@ -51,6 +59,6 @@ export function CartLineItem({ r, onNavigate, size = "sm" }: { r: ResolvedLine; 
           </label>
         </details>
       </div>
-    </li>
+    </motion.li>
   );
 }

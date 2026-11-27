@@ -104,7 +104,7 @@ async function ProductDetail({ params }: Props) {
               {p.customizable && (
                 <div className="grid grid-cols-[8rem_1fr] gap-4 py-3"><dt className="text-mute">Customizable</dt><dd className="text-ink">{p.customizable.join(" and ")}. Add details in the instructions box.</dd></div>
               )}
-              <div className="grid grid-cols-[8rem_1fr] gap-4 py-3"><dt className="text-mute">Ordering</dt><dd className="text-ink">Directly on WhatsApp</dd></div>
+              <div className="grid grid-cols-[8rem_1fr] gap-4 py-3"><dt className="text-mute">Ordering</dt><dd className="text-ink">Check out here, confirm on WhatsApp</dd></div>
             </dl>
             <p className="mt-4 text-sm text-mute"><Link href="/policies" className="underline underline-offset-4 hover:text-sage-deep">Return, exchange &amp; refund policy</Link></p>
           </div>

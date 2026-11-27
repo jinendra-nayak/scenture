@@ -34,7 +34,7 @@ Add photos to `scenture data/<folder>/`, register them in `scripts/prepare-asset
 ## Still needed from you
 - **Email address**: the documents have a blank (`_____`). None is shown anywhere. The policy page says "contact us on WhatsApp" instead.
 - **Fragrance lists for customizable products** (Pillar, Yin & Yang, Modak, Tealight & Diya): the document says "customizable (filter option)" without listing choices, so those products use the instructions box. Only Bubble Candle lists its fragrances.
-- **Shipping charges, delivery areas, delivery time**: not documented, so nothing is claimed.
+- **Shipping charges, delivery areas, delivery time**: not documented, so checkout says shipping is confirmed on WhatsApp. Set `shippingFee` in `src/lib/site.ts` once decided.
 - **Reviews**: none exist, so there is no reviews section.
 - **Best sellers**: no sales data, so the home section is "Explore the collection". Featured flags are hand-picked in `products.ts`.
 - **"New arrivals"** uses Treelyn, Winter Reindeer and Yin & Yang (the newest photo dates). Change `latest: true` flags in `products.ts`.

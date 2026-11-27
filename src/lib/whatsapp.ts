@@ -1,5 +1,6 @@
 import { site } from "./site";
 import { formatPrice } from "./format";
+import { addressLines, type Order } from "./checkout";
 
 /** One ordered line, already resolved from the catalogue. */
 export type OrderItem = {
@@ -12,33 +13,39 @@ export type OrderItem = {
   note?: string;
 };
 
-const unitWord = (o?: string | null) => (o && /pack/i.test(o) ? "pack" : "candle");
 const money = (n: number) => formatPrice(n) ?? `₹${n}`;
-
 export const lineTotal = (i: OrderItem) => i.unitPrice * i.qty;
-export const orderTotal = (items: OrderItem[]) => items.reduce((s, i) => s + lineTotal(i), 0);
 
-function itemBlock(i: OrderItem, label = "Product") {
-  const rows = [`${label}: ${i.name}`];
-  if (i.option) rows.push(`Option: ${i.option}`);
-  if (i.fragrance) rows.push(`Fragrance: ${i.fragrance}`);
-  rows.push(`Price per ${unitWord(i.option)}: ${money(i.unitPrice)}`, `Quantity: ${i.qty}`, `Subtotal: ${money(lineTotal(i))}`);
-  if (i.note?.trim()) rows.push(`Note: ${i.note.trim()}`);
+function itemBlock(i: OrderItem, n: number) {
+  const rows = [`${n}. ${i.name}`];
+  if (i.option) rows.push(`   Option: ${i.option}`);
+  if (i.fragrance) rows.push(`   Fragrance: ${i.fragrance}`);
+  rows.push(`   ${i.qty} × ${money(i.unitPrice)} = ${money(lineTotal(i))}`);
+  if (i.note?.trim()) rows.push(`   Note: ${i.note.trim()}`);
   return rows.join("\n");
 }
 
-export function buildOrderMessage(items: OrderItem[]): string {
-  const head = "Hello Scenture! I would like to place an order.";
-  const tail = "Please share the ordering and delivery details.";
-  if (items.length === 1) return `${head}\n\n${itemBlock(items[0])}\n\n${tail}`;
-  const blocks = items.map((i, n) => itemBlock(i, `Product ${n + 1}`)).join("\n\n");
-  return `${head}\n\n${blocks}\n\nGrand total: ${money(orderTotal(items))}\n\n${tail}`;
+/** The full order as one message: reference, products, amounts and where to deliver. */
+export function buildOrderMessage(o: Order): string {
+  const c = o.customer;
+  const shipping = o.shipping === null ? "To be confirmed" : o.shipping === 0 ? "Free" : money(o.shipping);
+  const contact = [`Name: ${c.name}`, `Mobile: +91 ${c.mobile}`, c.email && `Email: ${c.email}`];
+  const extras = [c.instructions && `Delivery instructions: ${c.instructions}`, c.notes && `Order notes: ${c.notes}`];
+  return [
+    `Hello Scenture! I would like to place an order.\nOrder ref: ${o.id}`,
+    `*Items*\n${o.items.map((i, n) => itemBlock(i, n + 1)).join("\n")}`,
+    [`Subtotal: ${money(o.subtotal)}`, `Shipping: ${shipping}`, `*${o.shipping === null ? "Total (before shipping)" : "Total payable"}: ${money(o.total)}*`].join("\n"),
+    `*Customer*\n${contact.filter(Boolean).join("\n")}`,
+    `*Deliver to*\n${addressLines(c).join("\n")}`,
+    extras.filter(Boolean).join("\n"),
+    "Please confirm my order and share payment details.",
+  ].filter(Boolean).join("\n\n");
 }
 
 export const whatsappUrl = (message?: string) =>
   `https://wa.me/${site.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 
-export const orderUrl = (items: OrderItem[]) => whatsappUrl(buildOrderMessage(items));
+export const orderUrl = (order: Order) => whatsappUrl(buildOrderMessage(order));
 
 /** Generic enquiry, used by the floating button and contact page. */
 export const enquiryUrl = () => whatsappUrl("Hello Scenture! I would like to know more about your candles.");

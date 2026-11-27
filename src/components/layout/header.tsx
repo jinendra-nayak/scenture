@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Search, ShoppingBag } from "lucide-react";
+import { motion } from "motion/react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -83,9 +84,10 @@ export function Header() {
             <button type="button" className={icon} aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`} onClick={openCart}>
               <ShoppingBag className="size-[1.3rem]" strokeWidth={1.4} />
               {count > 0 && (
-                <span className="absolute right-0.5 top-1 flex min-w-[1.15rem] items-center justify-center rounded-full bg-sage-deep px-1 text-[0.75rem] font-medium leading-[1.15rem] text-ivory" aria-hidden>
+                <motion.span key={count} initial={{ scale: 1.7 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 14 }}
+                  className="absolute right-0.5 top-1 flex min-w-[1.15rem] items-center justify-center rounded-full bg-sage-deep px-1 text-[0.75rem] font-medium leading-[1.15rem] text-ivory" aria-hidden>
                   {count}
-                </span>
+                </motion.span>
               )}
             </button>
           </div>

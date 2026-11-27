@@ -39,6 +39,8 @@ body {
 
 ::selection { background: #818e70; color: #f7f2e8; }
 :focus-visible { outline: 2px solid var(--color-sage-deep); outline-offset: 3px; }
+/* checkout fields show focus on their frame (border + ring), so no second outline inside it */
+.field-control:focus-visible { outline: none; }
 
 .font-display { font-family: var(--font-display), Georgia, serif; font-variant-numeric: lining-nums; }
 
@@ -63,6 +65,34 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none !important; }
+}
+
+/* candle flame used by the checkout progress bar and the confirmation candle */
+.flame {
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 75%, #fff6d8 0 18%, #f6c35a 42%, #e0782f 72%, rgb(184 98 63 / 0) 100%);
+  transform-origin: 50% 100%;
+  animation: flicker 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes flicker {
+  0%, 100% { scale: 1 1; rotate: -2deg; }
+  30% { scale: 0.92 1.12; rotate: 3deg; }
+  55% { scale: 1.06 0.94; rotate: -3deg; }
+  80% { scale: 0.96 1.05; rotate: 2deg; }
+}
+
+/* a slow glint across the main order button */
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: ""; position: absolute; inset: 0; translate: -110% 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  animation: shine 3.6s ease-in-out infinite;
+}
+@keyframes shine { 0%, 55% { translate: -110% 0; } 100% { translate: 110% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .shine::after { animation: none; }
 }
 
 /* hide scrollbars on horizontal rails */

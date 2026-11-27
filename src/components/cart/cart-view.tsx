@@ -3,14 +3,23 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { WhatsAppOrderLink } from "@/components/whatsapp/order-link";
-import { lineId, toOrderItems } from "@/lib/cart";
+import { TotalsBlock } from "@/components/checkout/totals";
+import { CheckoutSkeleton } from "@/components/checkout/checkout-shell";
+import { lineId } from "@/lib/cart";
+import { totalsFor } from "@/lib/checkout";
+import { useHydrated } from "@/lib/checkout-store";
 import { rupees } from "@/lib/format";
+import { site } from "@/lib/site";
+import { AnimatePresence } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { CartLineItem } from "./cart-line-item";
 import { useCart } from "./use-cart";
 
 export function CartView() {
   const { resolved, total, count } = useCart();
+  const hydrated = useHydrated();
+
+  if (!hydrated) return <CheckoutSkeleton />;
 
   if (resolved.length === 0) {
     return (
@@ -25,7 +34,9 @@ export function CartView() {
 
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <ul className="lg:col-span-7">{resolved.map((r) => <CartLineItem key={lineId(r.line)} r={r} size="lg" />)}</ul>
+      <ul className="lg:col-span-7">
+        <AnimatePresence initial={false}>{resolved.map((r) => <CartLineItem key={lineId(r.line)} r={r} size="lg" />)}</AnimatePresence>
+      </ul>
       <aside className="h-fit border border-ink/15 bg-cream/50 p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
         <h2 className="h-card text-2xl text-ink">Order summary</h2>
         <ul className="mt-6 space-y-2 text-sm">
@@ -36,14 +47,13 @@ export function CartView() {
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex items-baseline justify-between border-t border-ink/15 pt-5">
-          <span className="text-sm text-mute">Total · {count} candle{count === 1 ? "" : "s"}/pack{count === 1 ? "" : "s"}</span>
-          <span className="h-card text-3xl text-ink">{rupees(total)}</span>
-        </div>
+        <div className="mt-5 border-t border-ink/15 pt-5"><TotalsBlock {...totalsFor(total, site.shippingFee)} /></div>
         <p className="mt-3 text-xs leading-relaxed text-mute">
-          Orders are placed on WhatsApp. Your selection is sent as a message; delivery details and payment are shared there. Nothing is charged on this website.
+          {count} item{count === 1 ? "" : "s"} in your bag. Next, add your delivery details and review the order before sending it on WhatsApp.
         </p>
-        <WhatsAppOrderLink items={toOrderItems(resolved)} variant="sage" className="mt-6 w-full">Order via WhatsApp</WhatsAppOrderLink>
+        <ButtonLink href="/checkout" variant="sage" className="group shine mt-6 w-full px-3">
+          Proceed to checkout <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </ButtonLink>
         <Link href="/shop" className="mt-2 flex min-h-11 items-center justify-center text-sm underline underline-offset-4 hover:text-sage-deep">Continue shopping</Link>
       </aside>
     </div>

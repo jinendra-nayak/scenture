@@ -46,7 +46,7 @@ export function Footer() {
           <div className="lg:col-span-3">
             <h2 className={head}>Order &amp; contact</h2>
             <ul className="mt-5 flex gap-3">
-              <li><a className={icon} href={enquiryUrl()} target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" title="WhatsApp"><WhatsAppIcon className="size-[1.3rem]" /></a></li>
+              <li><a className={icon} href={enquiryUrl()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp"><WhatsAppIcon className="size-[1.3rem]" /></a></li>
               <li><a className={icon} href={telHref} aria-label={`Call ${site.phone}`} title="Call us"><Phone className="size-[1.2rem]" strokeWidth={1.4} /></a></li>
               <li><a className={icon} href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Scenture on Instagram, ${site.instagramHandle}`} title="Instagram"><InstagramIcon className="size-[1.3rem]" /></a></li>
             </ul>
@@ -55,7 +55,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/50 sm:flex-row">
           <p>© <Suspense fallback={null}><CopyrightYear /></Suspense> Scenture. All rights reserved.</p>
-          <p>Handcrafted candles. Orders via WhatsApp.</p>
+          <p>Handcrafted candles. Orders confirmed on WhatsApp.</p>
         </div>
       </div>
     </footer>

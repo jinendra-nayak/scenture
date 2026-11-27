@@ -2,11 +2,10 @@
 
 import { useMemo } from "react";
 import { productBySlug } from "@/data/products";
-import { cartCount, grandTotal, resolveLines, toOrderItems } from "@/lib/cart";
+import { cartCount, grandTotal, resolveLines } from "@/lib/cart";
 import { useCartLines } from "@/lib/cart-store";
-import { orderUrl } from "@/lib/whatsapp";
 
-/** Persisted lines joined with the catalogue, plus count, grand total and the WhatsApp order link. */
+/** Persisted lines joined with the catalogue, plus count and subtotal. */
 export function useCart() {
   const lines = useCartLines();
   return useMemo(() => {
@@ -16,7 +15,6 @@ export function useCart() {
       resolved,
       count: cartCount(resolved.map((r) => r.line)),
       total,
-      whatsappHref: resolved.length ? orderUrl(toOrderItems(resolved)) : null,
     };
   }, [lines]);
 }

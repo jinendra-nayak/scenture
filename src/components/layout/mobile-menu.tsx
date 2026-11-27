@@ -121,7 +121,7 @@ export function MobileMenu({ open, onClose, headerBottom, origin: o, toggle }: {
                 <p className="font-display text-xl italic text-bark">Make every moment glow.</p>
                 <ul className="mt-5 flex gap-3">
                   {[
-                    { href: enquiryUrl(), label: "Order on WhatsApp", icon: <WhatsAppIcon className="size-6" />, solid: true, ext: true },
+                    { href: enquiryUrl(), label: "Chat on WhatsApp", icon: <WhatsAppIcon className="size-6" />, solid: true, ext: true },
                     { href: telHref, label: `Call ${site.phone}`, icon: <Phone className="size-6" strokeWidth={1.4} />, ext: false },
                     { href: site.instagram, label: `Scenture on Instagram, ${site.instagramHandle}`, icon: <InstagramIcon className="size-6" />, ext: true },
                   ].map((c, k) => (

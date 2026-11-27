@@ -1,6 +1,6 @@
 "use client";
 
-import { addLine, isCart, removeLine, setLineNote, setLineQty, type CartLine, type LineKey } from "./cart";
+import { addLine, isCart, lineId, removeLine, setLineNote, setLineQty, type CartLine, type LineKey } from "./cart";
 import { createLocalStore } from "./local-store";
 
 const EMPTY: CartLine[] = [];
@@ -10,6 +10,19 @@ export const useCartLines = store.useStore;
 
 export const cartActions = {
   add: (item: LineKey & { qty: number; note?: string }) => store.write(addLine(store.read(), item)),
+  /** "Buy now": the line ends up with exactly this quantity, so pressing it twice never doubles an order. */
+  buyNow: (item: LineKey & { qty: number; note?: string }) => {
+    const added = addLine(store.read(), item);
+    store.write(setLineQty(added, item, item.qty));
+  },
+  /** Take ordered quantities out of the bag, keeping anything added afterwards. */
+  subtract: (ordered: CartLine[]) =>
+    store.write(
+      ordered.reduce((lines, o) => {
+        const cur = lines.find((l) => lineId(l) === lineId(o));
+        return cur ? setLineQty(lines, o, cur.qty - o.qty) : lines;
+      }, store.read()),
+    ),
   setQty: (key: LineKey, qty: number) => store.write(setLineQty(store.read(), key, qty)),
   setNote: (key: LineKey, note: string) => store.write(setLineNote(store.read(), key, note)),
   remove: (key: LineKey) => store.write(removeLine(store.read(), key)),

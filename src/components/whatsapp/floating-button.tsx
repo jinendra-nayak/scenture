@@ -7,7 +7,9 @@ import { cn } from "@/lib/utils";
 
 /** Always-reachable WhatsApp button. On product pages the mobile sticky order bar already carries a WhatsApp button, so this is desktop-only there. */
 export function FloatingWhatsApp() {
-  const onProduct = usePathname().startsWith("/products/");
+  const path = usePathname();
+  const onProduct = path.startsWith("/products/");
+  if (path.startsWith("/checkout")) return null; // keeps the form and order buttons clear
   return (
     <a
       href={enquiryUrl()} target="_blank" rel="noopener noreferrer" aria-label="Chat with Scenture on WhatsApp"

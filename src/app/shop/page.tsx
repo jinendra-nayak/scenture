@@ -4,7 +4,7 @@ import { ShopBrowser } from "@/components/products/shop-browser";
 
 export const metadata: Metadata = {
   title: "Shop Candles",
-  description: "Shop every Scenture candle: Noor Collection, Christmas Collection and Signature candles. Choose your fragrance and quantity, then order on WhatsApp.",
+  description: "Shop every Scenture candle: Noor Collection, Christmas Collection and Signature candles. Choose your fragrance and quantity, then check out and confirm your order on WhatsApp.",
 };
 
 export default function ShopPage() {

@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import type { Product } from "@/data/types";
 import { NOTE_MAX } from "@/lib/cart";
 import { cartActions } from "@/lib/cart-store";
@@ -9,14 +11,14 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { QtyStepper } from "@/components/cart/qty-stepper";
 import { useCartUI } from "@/components/cart/cart-provider";
-import { WhatsAppOrderLink } from "@/components/whatsapp/order-link";
 import { WishlistButton } from "./wishlist-button";
 
 const QUICK = [1, 2, 3, 5];
 
-/** Variant + fragrance + quantity + note. Live subtotal. Adds to the bag or orders straight on WhatsApp. */
+/** Variant + fragrance + quantity + note. Live subtotal. Adds to the bag, or "Buy now" goes straight to checkout. */
 export function AddToCart({ product, sticky = false }: { product: Product; sticky?: boolean }) {
   const { openCart } = useCartUI();
+  const router = useRouter();
   const multi = product.variants.length > 1;
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const [fragrance, setFragrance] = useState<string | null>(null);
@@ -28,19 +30,14 @@ export function AddToCart({ product, sticky = false }: { product: Product; stick
   const subtotal = variant.price * qty;
   const unit = /pack/i.test(variant.label) ? "pack" : "candle";
 
-  const item = useMemo(
-    () => ({
-      name: product.name,
-      option: multi ? variant.label : null,
-      fragrance: fragrance ?? product.fragrance ?? null,
-      unitPrice: variant.price, qty, note,
-    }),
-    [product, multi, variant, fragrance, qty, note],
-  );
-
+  const line = { slug: product.slug, variantId, fragrance, qty, note };
   const add = () => {
-    cartActions.add({ slug: product.slug, variantId, fragrance, qty, note });
+    cartActions.add(line);
     openCart();
+  };
+  const buyNow = () => {
+    cartActions.buyNow(line);
+    router.push("/checkout");
   };
 
   const chips = "cursor-pointer border px-4 py-2.5 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sage-deep";
@@ -115,11 +112,9 @@ export function AddToCart({ product, sticky = false }: { product: Product; stick
         <Button variant="outline" className="flex-1" disabled={needsFragrance} onClick={add}>Add to bag</Button>
         <WishlistButton slug={product.slug} name={product.name} className="size-12 shrink-0 border border-ink/25 bg-transparent" />
       </div>
-      {needsFragrance ? (
-        <Button variant="sage" className="mt-3 w-full" disabled>Order on WhatsApp</Button>
-      ) : (
-        <WhatsAppOrderLink items={[item]} className="mt-3 w-full">Order on WhatsApp</WhatsAppOrderLink>
-      )}
+      <Button variant="sage" className="group mt-3 w-full" disabled={needsFragrance} onClick={buyNow}>
+        Buy now <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </Button>
 
       {sticky && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-ink/15 bg-ivory/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
@@ -127,11 +122,9 @@ export function AddToCart({ product, sticky = false }: { product: Product; stick
             <p className="text-[0.75rem] uppercase tracking-[0.16em] text-mute">{qty} × {rupees(variant.price)}</p>
             <p className="h-card text-2xl text-ink">{rupees(subtotal)}</p>
           </div>
-          {needsFragrance ? (
-            <Button variant="sage" className="ml-auto flex-1" disabled>Choose fragrance</Button>
-          ) : (
-            <WhatsAppOrderLink items={[item]} className="ml-auto flex-1 px-4">Order on WhatsApp</WhatsAppOrderLink>
-          )}
+          <Button variant="sage" className="ml-auto flex-1 px-4" disabled={needsFragrance} onClick={buyNow}>
+            {needsFragrance ? "Choose fragrance" : "Buy now"}
+          </Button>
         </div>
       )}
     </div>

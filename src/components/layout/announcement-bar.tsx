@@ -4,7 +4,7 @@ import { Marquee } from "@/components/ui/marquee";
 export function AnnouncementBar() {
   const items = [
     "Handcrafted, hand-poured scented candles",
-    "Order directly on WhatsApp",
+    "Check out online, confirm on WhatsApp",
     "Customization · Gifting · Hamper options available",
   ];
   return (

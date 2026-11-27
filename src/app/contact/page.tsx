@@ -5,7 +5,7 @@ import { InstagramIcon } from "@/components/ui/icons";
 import { WhatsAppChatLink } from "@/components/whatsapp/order-link";
 import { site, telHref } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Order or ask about Scenture candles on WhatsApp, by phone or on Instagram." };
+export const metadata: Metadata = { title: "Contact", description: "Ask about Scenture candles on WhatsApp, by phone or on Instagram." };
 
 export default function ContactPage() {
   return (
@@ -13,12 +13,12 @@ export default function ContactPage() {
       <p className="eyebrow">Contact</p>
       <h1 className="h-section mt-4 text-ink">Let&apos;s talk candles.</h1>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">
-        Orders are placed directly on WhatsApp. For customization requests, bulk orders or hamper enquiries, message us there too.
+        Add candles to your bag and check out here; your order is confirmed on WhatsApp. For customization requests, bulk orders or hamper enquiries, message us there too.
       </p>
       <ul className="mt-12 grid gap-4 lg:grid-cols-3">
         <li className="flex flex-col border border-ink/15 bg-cream/50 p-7 sm:p-8">
           <h2 className="h-card text-2xl text-ink">WhatsApp</h2>
-          <p className="mt-2 flex-1 text-mute">The fastest way to order or ask a question.</p>
+          <p className="mt-2 flex-1 text-mute">The fastest way to ask a question.</p>
           <WhatsAppChatLink className="mt-6">Chat on WhatsApp</WhatsAppChatLink>
         </li>
         <li className="flex flex-col border border-ink/15 bg-cream/50 p-7 sm:p-8">

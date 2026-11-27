@@ -25,19 +25,3 @@ export function Reveal({
     </motion.div>
   );
 }
-
-/** Image/frame reveal: a soft clip-path wipe, used for hero and gallery frames. */
-export function ImageReveal({
-  children, delay = 0, className,
-}: { children: React.ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, clipPath: "inset(12% 0% 0% 0%)" }}
-      animate={{ opacity: 1, clipPath: "inset(-30% -30% -30% -30%)" }} /* final value overshoots so drop shadows are not clipped */
-      transition={{ duration: 1.2, delay, ease }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}

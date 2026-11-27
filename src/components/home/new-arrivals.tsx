@@ -39,16 +39,16 @@ export function NewArrivals() {
   if (items.length === 0) return null;
 
   return (
-    <section aria-roledescription="carousel" aria-label="New arrivals" className="bg-cream/60 py-16 sm:py-24">
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
+    <section aria-roledescription="carousel" aria-label="New arrivals" className="section-y">
+      <div className="shell">
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">New arrivals</p>
             <h2 className="h-section mt-4 text-ink">Just poured.</h2>
           </div>
           <div className="hidden gap-2 sm:flex">
-            <button type="button" aria-label="Previous candle" onClick={() => go(i - 1)} className="flex size-12 items-center justify-center border border-ink/30 text-ink transition-colors hover:bg-ink hover:text-ivory"><ChevronLeft className="size-5" strokeWidth={1.4} /></button>
-            <button type="button" aria-label="Next candle" onClick={() => go(i + 1)} className="flex size-12 items-center justify-center border border-ink/30 text-ink transition-colors hover:bg-ink hover:text-ivory"><ChevronRight className="size-5" strokeWidth={1.4} /></button>
+            <button type="button" aria-label="Previous candle" onClick={() => go(i - 1)} className="flex size-12 items-center justify-center rounded-full border border-ink/30 text-ink transition-colors hover:bg-accent hover:text-white"><ChevronLeft className="size-5" strokeWidth={1.4} /></button>
+            <button type="button" aria-label="Next candle" onClick={() => go(i + 1)} className="flex size-12 items-center justify-center rounded-full border border-ink/30 text-ink transition-colors hover:bg-accent hover:text-white"><ChevronRight className="size-5" strokeWidth={1.4} /></button>
           </div>
         </div>
 
@@ -64,19 +64,19 @@ export function NewArrivals() {
             className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto scroll-smooth motion-reduce:scroll-auto"
           >
             {items.map((p, n) => (
-              <li key={p.slug} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${items.length}`} className="grid w-full shrink-0 snap-center gap-6 md:grid-cols-2 md:items-center md:gap-14">
-                <Link href={`/products/${p.slug}`} className="group relative block aspect-[4/5] overflow-hidden bg-sand md:aspect-[5/6]" aria-label={`View ${p.name}`}>
+              <li key={p.slug} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${items.length}`} className="grid w-full shrink-0 snap-center gap-6 px-px md:grid-cols-2 md:items-center md:gap-14">
+                <Link href={`/products/${p.slug}`} className="group relative block aspect-square overflow-hidden rounded-card bg-sand md:aspect-[5/6]" aria-label={`View ${p.name}`}>
                   <Image src={p.images[0].src} alt={p.images[0].alt} fill priority={n === 0} sizes="(min-width:768px) 44vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]" />
-                  <span className="absolute left-4 top-4 bg-ivory px-3 py-1.5 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink">New</span>
+                  <span className="absolute left-4 top-4 rounded-full bg-ivory px-3 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-ink">New</span>
                 </Link>
                 <div className="md:pr-8">
-                  <h3 className="h-section text-ink"><Link href={`/products/${p.slug}`} className="hover:text-sage-deep">{p.name}</Link></h3>
-                  <p className="mt-2 font-display text-2xl italic text-bark">{p.tagline}</p>
-                  <p className="mt-5 line-clamp-4 text-base leading-relaxed text-mute">{p.description}</p>
+                  <h3 className="h-section text-ink"><Link href={`/products/${p.slug}`} className="hover:text-accent">{p.name}</Link></h3>
+                  <p className="mt-2 font-display text-xl italic text-bark sm:text-2xl">{p.tagline}</p>
+                  <p className="mt-4 line-clamp-3 sm:mt-5 sm:line-clamp-4 text-base leading-relaxed text-mute">{p.description}</p>
                   <p className="mt-6 font-display text-3xl text-ink">{hasChoice(p) && <span className="font-sans text-sm text-mute">From </span>}{rupees(minPrice(p))}</p>
                   <div className="mt-6 grid max-w-sm gap-3">
                     <CardActions product={p} />
-                    <Link href={`/products/${p.slug}`} className="inline-flex min-h-11 items-center text-sm uppercase tracking-[0.18em] text-ink underline underline-offset-8 hover:text-sage-deep">View details</Link>
+                    <Link href={`/products/${p.slug}`} className="inline-flex min-h-11 items-center text-sm uppercase tracking-[0.18em] text-ink underline underline-offset-8 hover:text-accent">View details</Link>
                   </div>
                 </div>
               </li>

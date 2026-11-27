@@ -15,7 +15,7 @@ export function QtyStepper({
   const btn = "flex size-11 shrink-0 items-center justify-center text-ink transition-colors hover:bg-cream disabled:opacity-30";
   return (
     <div className={className}>
-      <div role="group" aria-label={label} className={cn("inline-flex items-center border", invalid ? "border-clay" : "border-ink/25")}>
+      <div role="group" aria-label={label} className={cn("inline-flex items-center overflow-hidden rounded-full border", invalid ? "border-clay" : "border-ink/25")}>
         <button type="button" aria-label="Decrease quantity" className={btn} disabled={value <= min} onClick={() => { setDraft(null); onChange(value - 1); }}>
           <Minus className="size-4" />
         </button>

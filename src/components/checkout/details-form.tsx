@@ -79,7 +79,7 @@ export function DetailsForm() {
             <p aria-live="polite">{ready} of {REQUIRED.length} done</p>
           </div>
           <div className="mt-2 h-1 overflow-hidden bg-ink/10" aria-hidden>
-            <motion.div className="h-full origin-left bg-sage-deep" initial={false} animate={{ scaleX: ready / REQUIRED.length }} transition={{ type: "spring", stiffness: 120, damping: 22 }} />
+            <motion.div className="h-full origin-left bg-accent" initial={false} animate={{ scaleX: ready / REQUIRED.length }} transition={{ type: "spring", stiffness: 120, damping: 22 }} />
           </div>
         </div>
 
@@ -120,7 +120,7 @@ export function DetailsForm() {
 
         <motion.div animate={shake} className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           <ButtonLink href="/cart" variant="outline">Back to bag</ButtonLink>
-          <Button type="submit" variant="sage" className="group">
+          <Button type="submit" className="group">
             Review order <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Button>
         </motion.div>
@@ -128,7 +128,7 @@ export function DetailsForm() {
         <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-mute">
           <Lock aria-hidden className="mt-0.5 size-3.5 shrink-0" />
           <span>Your details are saved only in this browser and are shared with Scenture when you send your order on WhatsApp.{" "}
-            <button type="button" onClick={clear} className="underline underline-offset-4 hover:text-ink">Clear my details</button>
+            <button type="button" onClick={clear} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">Clear my details</button>
           </span>
         </p>
       </form>

@@ -24,6 +24,6 @@ export function SmoothScroll() {
   }, [reduce]);
 
   return (
-    <motion.div aria-hidden style={{ scaleX }} className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[3px] origin-left bg-gold" />
+    <motion.div aria-hidden style={{ scaleX }} className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[3px] origin-left bg-sage" />
   );
 }

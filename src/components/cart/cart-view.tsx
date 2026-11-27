@@ -24,7 +24,7 @@ export function CartView() {
   if (resolved.length === 0) {
     return (
       <div className="flex flex-col items-center py-24 text-center">
-        <ShoppingBag className="size-10 text-sage" strokeWidth={1} />
+        <ShoppingBag className="size-10 text-accent" strokeWidth={1} />
         <p className="h-card mt-5 text-3xl text-ink">Your bag is empty</p>
         <p className="mt-2 text-mute">Browse the collection and add a candle you love.</p>
         <ButtonLink href="/shop" className="mt-8">Shop candles</ButtonLink>
@@ -37,7 +37,7 @@ export function CartView() {
       <ul className="lg:col-span-7">
         <AnimatePresence initial={false}>{resolved.map((r) => <CartLineItem key={lineId(r.line)} r={r} size="lg" />)}</AnimatePresence>
       </ul>
-      <aside className="h-fit border border-ink/15 bg-cream/50 p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
+      <aside className="h-fit rounded-card border border-ink/15 bg-cream/50 p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
         <h2 className="h-card text-2xl text-ink">Order summary</h2>
         <ul className="mt-6 space-y-2 text-sm">
           {resolved.map((r) => (
@@ -51,10 +51,10 @@ export function CartView() {
         <p className="mt-3 text-xs leading-relaxed text-mute">
           {count} item{count === 1 ? "" : "s"} in your bag. Next, add your delivery details and review the order before sending it on WhatsApp.
         </p>
-        <ButtonLink href="/checkout" variant="sage" className="group shine mt-6 w-full px-3">
+        <ButtonLink href="/checkout" className="group shine mt-6 w-full px-3">
           Proceed to checkout <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </ButtonLink>
-        <Link href="/shop" className="mt-2 flex min-h-11 items-center justify-center text-sm underline underline-offset-4 hover:text-sage-deep">Continue shopping</Link>
+        <Link href="/shop" className="mt-2 flex min-h-11 items-center justify-center text-sm underline underline-offset-4 hover:text-accent">Continue shopping</Link>
       </aside>
     </div>
   );

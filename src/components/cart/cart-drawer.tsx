@@ -59,14 +59,14 @@ export function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
               <h2 className="h-card text-2xl text-ink">Your bag <span className="text-base font-normal text-mute">({count})</span></h2>
-              <button type="button" onClick={closeCart} aria-label="Close bag" className="-m-2 p-2 text-ink hover:text-sage-deep">
+              <button type="button" onClick={closeCart} aria-label="Close bag" className="-m-2 p-2 text-ink hover:text-accent">
                 <X className="size-5" strokeWidth={1.5} />
               </button>
             </div>
 
             {resolved.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
-                <ShoppingBag className="size-9 text-sage" strokeWidth={1.1} />
+                <ShoppingBag className="size-9 text-accent" strokeWidth={1.1} />
                 <p className="h-card text-2xl text-ink">Your bag is empty</p>
                 <p className="text-sm text-mute">Find a candle you love and it will wait for you here.</p>
                 <ButtonLink href="/shop" variant="outline" onClick={closeCart}>Browse candles</ButtonLink>
@@ -87,8 +87,8 @@ export function CartDrawer() {
                   </div>
                   <p className="mt-1 text-xs text-mute">Shipping and final total are shown at checkout.</p>
                   <div className="mt-5 grid gap-3">
-                    <ButtonLink href="/checkout" variant="sage" className="shine" onClick={closeCart}>Checkout</ButtonLink>
-                    <Link href="/cart" onClick={closeCart} className="flex min-h-11 items-center justify-center text-sm text-ink underline underline-offset-4 hover:text-sage-deep">View full bag</Link>
+                    <ButtonLink href="/checkout" className="shine" onClick={closeCart}>Checkout</ButtonLink>
+                    <Link href="/cart" onClick={closeCart} className="flex min-h-11 items-center justify-center text-sm text-ink underline underline-offset-4 hover:text-accent">View full bag</Link>
                   </div>
                 </div>
               </>

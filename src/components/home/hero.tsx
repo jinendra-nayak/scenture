@@ -1,56 +1,45 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { ImageReveal } from "@/components/ui/reveal";
-import { Parallax } from "@/components/ui/parallax";
-import { productBySlug } from "@/data/products";
 import { WhatsAppChatLink } from "@/components/whatsapp/order-link";
 
-/** Swap this slug to change the small framed photo in the hero (it was the Bubble Candle). */
-const FRAME_SLUG = "winter-reindeer-light-candle";
+/** Swap for any warm, lit photograph. */
+const PHOTO = { src: "/products/coconut-candle/01.jpg", alt: "A lit Coconut Shell Candle, its flame casting a warm amber glow" };
 
-/** Editorial hero: an arched main photograph with two overlapping frames, all from the real product shoots. */
+/**
+ * Full-width hero that runs up behind the clear header. The only lit photograph is upright, so on wide screens it
+ * fills the right side and melts into the dark; on phones it sits above the text.
+ * The entrance is CSS (works before JavaScript loads) and is switched off by "reduce motion".
+ */
 export function Hero() {
-  const frame = productBySlug(FRAME_SLUG)?.images[0];
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-[88rem] items-center gap-10 px-5 pb-16 pt-8 sm:px-8 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-12 lg:gap-6 lg:pb-12 lg:pt-6">
-        <div className="lg:col-span-6 lg:pr-8">
-          <p className="eyebrow animate-[fadeUp_1s_0.1s_both]">Handcrafted candles · Scenture</p>
-          <h1 id="hero-title" className="h-hero mt-6 text-balance text-ink animate-[fadeUp_1.1s_0.2s_both]">
-            Make Every Moment <em className="font-medium text-sage-deep">Glow.</em>
+    <section aria-labelledby="hero-title" className="on-dark relative -mt-[calc(4.25rem+1px)] flex min-h-[calc(100svh-2rem)] sm:min-h-[calc(100svh-2.25rem)] items-end overflow-hidden bg-night text-ivory sm:-mt-[calc(5.5rem+1px)] lg:items-center">
+      <div className="absolute inset-x-0 bottom-[44%] top-0 overflow-hidden lg:bottom-0 lg:left-[38%]">
+        <Image src={PHOTO.src} alt={PHOTO.alt} fill priority quality={82} sizes="(min-width:1024px) 62vw, 100vw" className="settle object-cover object-[50%_70%] lg:object-[50%_45%]" />
+        {/* scrims keep the text and header readable */}
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10 lg:bg-gradient-to-r lg:from-night lg:via-night/15 lg:to-transparent" />
+        <span aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/70 to-transparent" />
+        <span aria-hidden className="breathe absolute inset-0 bg-[radial-gradient(closest-side_at_50%_45%,rgb(255_170_80/0.28),transparent)] mix-blend-screen" />
+      </div>
+
+      <div className="shell relative w-full pb-10 pt-36 lg:pb-16">
+        <div className="max-w-2xl">
+          <p className="rise text-[0.6875rem] font-medium uppercase tracking-[0.16em] sm:text-xs sm:tracking-[0.26em] text-ivory [text-shadow:0_1px_8px_rgb(34_40_25/0.9)] [animation-delay:0.1s] lg:text-leaf">Handcrafted candles · Scenture</p>
+          <h1 id="hero-title" className="h-hero rise mt-5 text-ivory [animation-delay:0.2s]">
+            Make every moment <em className="font-medium text-leaf">glow.</em>
           </h1>
-          <p className="mt-7 max-w-md text-pretty text-lg leading-relaxed text-mute animate-[fadeUp_1.1s_0.4s_both]">
+          <p className="rise mt-4 max-w-md text-pretty text-base sm:mt-6 sm:text-lg leading-relaxed text-ivory/85 [animation-delay:0.38s]">
             Beautifully crafted candles designed to bring warmth, elegance and character into your everyday spaces.
           </p>
-          <div className="mt-10 flex flex-col gap-3 animate-[fadeUp_1.1s_0.55s_both] sm:flex-row">
-            <ButtonLink href="/shop">Shop collection</ButtonLink>
-            <WhatsAppChatLink variant="outline">Chat on WhatsApp</WhatsAppChatLink>
+          <div className="rise mt-7 flex sm:mt-9 flex-col gap-3 [animation-delay:0.52s] sm:flex-row">
+            <ButtonLink href="/shop" className="group">
+              Shop the collection <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </ButtonLink>
+            <WhatsAppChatLink variant="ghost-light">Chat on WhatsApp</WhatsAppChatLink>
           </div>
-          <p className="mt-10 border-t border-ink/15 pt-6 text-[0.75rem] uppercase tracking-[0.22em] text-mute animate-[fadeUp_1.1s_0.7s_both]">
+          <p className="rise mt-7 border-t border-ivory/20 pt-4 text-[0.6875rem] uppercase tracking-[0.12em] sm:mt-10 sm:pt-5 sm:text-xs sm:tracking-[0.22em] text-ivory/70 [animation-delay:0.66s]">
             Hand-poured · Natural wax · Customizable
           </p>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
-          <div className="relative ml-auto aspect-[4/5] w-[72%] sm:w-[66%]">
-            <Parallax speed={0.05} className="absolute inset-0">
-              <ImageReveal delay={0.15} className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-sand">
-                <Image src="/products/lavender-dream/03.jpg" alt="Lavender Dream candle seen from above, its white daisy in full bloom" fill priority sizes="(min-width:1024px) 34vw, 70vw" className="object-cover" />
-              </ImageReveal>
-            </Parallax>
-          </div>
-          {frame && (
-            <Parallax speed={-0.06} className="absolute -bottom-6 left-0 aspect-[4/5] w-[44%] sm:w-[40%]">
-              <ImageReveal delay={0.45} className="absolute inset-0 overflow-hidden border-[6px] border-ivory bg-sand shadow-[0_30px_60px_-30px_rgb(38_35_31/0.45)]">
-                <Image src={frame.src} alt={frame.alt} fill priority sizes="(min-width:1024px) 20vw, 40vw" className="object-cover" />
-              </ImageReveal>
-            </Parallax>
-          )}
-          <Parallax speed={-0.11} className="absolute left-[6%] top-[4%] aspect-square w-[26%]">
-            <ImageReveal delay={0.7} className="absolute inset-0 overflow-hidden rounded-full border-[5px] border-ivory bg-sand shadow-[0_24px_50px_-28px_rgb(38_35_31/0.5)]">
-              <Image src="/products/drift-cloud/03.jpg" alt="Drift Cloud candle from above, a cream cloud on blue wax" fill sizes="(min-width:1024px) 12vw, 24vw" className="object-cover" />
-            </ImageReveal>
-          </Parallax>
         </div>
       </div>
     </section>

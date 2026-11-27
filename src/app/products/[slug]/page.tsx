@@ -78,10 +78,10 @@ async function ProductDetail({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-[88rem] px-5 pb-32 pt-6 sm:px-8 sm:pt-10 lg:pb-24">
-      <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-mute">
-        <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-ink">Shop</Link><ChevronRight className="size-3.5" />
-        {collection && <><Link href={`/shop?collection=${collection.slug}`} className="inline-flex min-h-11 items-center hover:text-ink">{collection.name}</Link><ChevronRight className="size-3.5" /></>}
-        <span aria-current="page" className="text-ink">{p.name}</span>
+      <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1.5 whitespace-nowrap text-[0.6875rem] uppercase tracking-[0.06em] text-mute sm:text-xs sm:tracking-[0.16em]">
+        <Link href="/shop" className="inline-flex min-h-11 min-w-11 items-center hover:text-ink">Shop</Link><ChevronRight className="size-3.5 shrink-0" />
+        {collection && <><Link href={`/shop?collection=${collection.slug}`} className="inline-flex min-h-11 min-w-11 items-center hover:text-ink">{collection.name}</Link><ChevronRight className="size-3.5 shrink-0" /></>}
+        <span aria-current="page" className="min-w-0 truncate text-ink">{p.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -106,13 +106,13 @@ async function ProductDetail({ params }: Props) {
               )}
               <div className="grid grid-cols-[8rem_1fr] gap-4 py-3"><dt className="text-mute">Ordering</dt><dd className="text-ink">Check out here, confirm on WhatsApp</dd></div>
             </dl>
-            <p className="mt-4 text-sm text-mute"><Link href="/policies" className="underline underline-offset-4 hover:text-sage-deep">Return, exchange &amp; refund policy</Link></p>
+            <p className="mt-4 text-sm text-mute"><Link href="/policies" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent">Return, exchange &amp; refund policy</Link></p>
           </div>
         </div>
       </div>
 
       {p.videos && p.videos.length > 0 && (
-        <section aria-labelledby="clips-title" className="mt-24">
+        <section aria-labelledby="clips-title" className="mt-16 sm:mt-24">
           <h2 id="clips-title" className="h-section text-ink">In the light</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {p.videos.map((v, i) => (
@@ -124,7 +124,7 @@ async function ProductDetail({ params }: Props) {
         </section>
       )}
 
-      <section aria-labelledby="related-title" className="mt-24">
+      <section aria-labelledby="related-title" className="mt-16 sm:mt-24">
         <h2 id="related-title" className="h-section text-ink">You may also love</h2>
         <div className="mt-10">
           <Carousel label="Related candles">

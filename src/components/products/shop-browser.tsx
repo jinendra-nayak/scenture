@@ -68,7 +68,7 @@ export function ShopBrowser() {
 
   /** "All candles" with no search/fragrance/sort in play is shown as three sections, in collection order. */
   const grouped = active === "all" && fragrance === "all" && !q.trim() && sort === "featured";
-  const chip = "relative min-h-11 shrink-0 border px-5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors duration-300";
+  const chip = "relative min-h-11 shrink-0 rounded-full border px-5 text-label uppercase tracking-[0.16em] transition-colors duration-300";
 
   return (
     <div>
@@ -78,30 +78,30 @@ export function ShopBrowser() {
             const on = active === c.slug;
             return (
               <button key={c.slug} type="button" aria-pressed={on} onClick={() => setCollection(c.slug)}
-                className={cn(chip, on ? "border-ink text-ivory" : "border-ink/25 text-ink hover:border-ink")}>
-                {on && <motion.span layoutId="shop-chip" aria-hidden className="absolute inset-0 bg-ink" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                className={cn(chip, on ? "border-accent text-white" : "border-ink/25 text-ink hover:border-ink")}>
+                {on && <motion.span layoutId="shop-chip" aria-hidden className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
                 <span className="relative">{c.name}</span>
               </button>
             );
           })}
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <label className="relative block">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+          <label className="relative col-span-2 block">
             <span className="sr-only">Search candles</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-mute" strokeWidth={1.5} />
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search candles"
-              className="min-h-11 w-full border border-ink/25 bg-transparent pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-mute/60 focus:border-ink sm:w-60" />
+              className="min-h-11 w-full rounded-field border border-ink/25 bg-transparent pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-mute/60 focus:border-ink sm:w-60" />
           </label>
           <label className="block">
             <span className="sr-only">Filter by fragrance</span>
-            <select value={fragrance} onChange={(e) => setParam("fragrance", e.target.value)} className="min-h-11 w-full border border-ink/25 bg-transparent px-3 text-sm outline-none focus:border-ink sm:w-48">
+            <select value={fragrance} onChange={(e) => setParam("fragrance", e.target.value)} className="min-h-11 w-full rounded-field border border-ink/25 bg-transparent px-3 text-sm outline-none focus:border-ink sm:w-48">
               <option value="all">Any fragrance</option>
               {allFragrances.map((f) => <option key={f} value={f}>{f}</option>)}
             </select>
           </label>
           <label className="block">
             <span className="sr-only">Sort by</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 w-full border border-ink/25 bg-transparent px-3 text-sm outline-none focus:border-ink sm:w-52">
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 w-full rounded-field border border-ink/25 bg-transparent px-3 text-sm outline-none focus:border-ink sm:w-52">
               <option value="featured">Featured first</option>
               <option value="az">Name: A to Z</option>
               <option value="za">Name: Z to A</option>

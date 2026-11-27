@@ -1,26 +1,21 @@
-import Link from "next/link";
 import { featuredProducts } from "@/data/products";
-import { Carousel } from "@/components/ui/carousel";
+import { ButtonLink } from "@/components/ui/button";
 import { ProductCard } from "@/components/products/product-card";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 /** Driven by `featured: true` in data/products.ts. (No sales data exists, so this is "explore", not "best sellers".) */
 export function FeaturedProducts() {
-  const items = featuredProducts();
+  const items = featuredProducts().slice(0, 6);
   return (
-    <section id="featured" aria-labelledby="featured-title" className="bg-cream/60 py-20 sm:py-28">
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading eyebrow="Explore the collection" title={<span id="featured-title">Hand-poured, one by one.</span>} text="A few of our favourites. Choose a candle, choose your quantity, and check out in a few steps." />
-          <Reveal><Link href="/shop" className="text-sm uppercase tracking-[0.18em] text-ink underline underline-offset-8 hover:text-sage-deep">Shop all</Link></Reveal>
-        </div>
-        <div className="mt-12">
-          <Carousel label="Featured candles">
-            {items.map((p) => <ProductCard key={p.slug} product={p} />)}
-          </Carousel>
-        </div>
-      </div>
+    <section id="featured" aria-labelledby="featured-title" className="shell section-y">
+      <SectionHeading align="center" eyebrow="Explore the collection" title={<span id="featured-title">Hand-poured, one by one.</span>} text="A few of our favourites. Choose a candle, choose your quantity, and check out in a few steps." />
+      <ul className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+        {items.map((p, i) => (
+          <li key={p.slug}><Reveal delay={(i % 3) * 0.08} className="h-full"><ProductCard product={p} /></Reveal></li>
+        ))}
+      </ul>
+      <Reveal className="mt-8 sm:mt-12 text-center"><ButtonLink href="/shop" variant="outline">Shop all candles</ButtonLink></Reveal>
     </section>
   );
 }

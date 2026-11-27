@@ -34,12 +34,12 @@ export function Field({ name, label, value, error, valid, required, hint, prefix
   };
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-[0.75rem] uppercase tracking-[0.18em] text-mute">
+      <label htmlFor={id} className="text-xs uppercase tracking-[0.18em] text-mute">
         {label} {required ? <span className="text-clay" aria-hidden>*</span> : <span className="normal-case tracking-normal">(optional)</span>}
       </label>
       <div className={cn(
-        "relative mt-2 flex items-center border bg-ivory transition-[border-color,box-shadow] duration-300 focus-within:shadow-[0_0_0_3px_rgb(181_142_75/0.25)]",
-        error ? "border-clay" : valid ? "border-sage-deep/60" : "border-ink/25 focus-within:border-ink",
+        "relative mt-2 flex items-center rounded-field border bg-white/60 transition-[border-color,box-shadow] duration-300 focus-within:shadow-[0_0_0_3px_rgb(88_100_72/0.22)]",
+        error ? "border-clay" : valid ? "border-accent/60" : "border-ink/25 focus-within:border-ink",
       )}>
         {prefix && <span className="border-r border-ink/15 py-3 pl-3.5 pr-3 text-base text-mute">{prefix}</span>}
         {kind === "textarea" ? (
@@ -58,7 +58,7 @@ export function Field({ name, label, value, error, valid, required, hint, prefix
         <AnimatePresence>
           {valid && kind !== "textarea" && (
             <motion.span aria-hidden initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }} transition={{ type: "spring", stiffness: 500, damping: 24 }}
-              className={cn("pointer-events-none absolute flex size-5 items-center justify-center rounded-full bg-sage-deep text-ivory", kind === "state" ? "right-9" : "right-3")}>
+              className={cn("pointer-events-none absolute flex size-5 items-center justify-center rounded-full bg-accent text-ivory", kind === "state" ? "right-9" : "right-3")}>
               <Check className="size-3" strokeWidth={3} />
             </motion.span>
           )}

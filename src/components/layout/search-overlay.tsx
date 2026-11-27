@@ -36,7 +36,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
             placeholder="Search candles" aria-label="Search candles"
             className="h-11 w-full bg-transparent font-display text-2xl text-ink outline-none placeholder:text-mute/60 sm:text-3xl"
           />
-          <button type="button" onClick={onClose} aria-label="Close search" className="-m-2 p-2 text-ink hover:text-sage-deep">
+          <button type="button" onClick={onClose} aria-label="Close search" className="-m-2 p-2 text-ink hover:text-accent">
             <X className="size-6" strokeWidth={1.4} />
           </button>
         </div>
@@ -47,11 +47,11 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
           {results.map((p) => (
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} onClick={onClose} className="group flex items-center gap-4 border-b border-ink/10 py-3.5">
-                <span className="relative size-16 shrink-0 overflow-hidden bg-sand">
+                <span className="relative size-16 shrink-0 overflow-hidden rounded-card bg-sand">
                   {p.images[0] && <Image src={p.images[0].src} alt="" fill sizes="64px" className="object-cover" />}
                 </span>
                 <span className="min-w-0">
-                  <span className="h-card block text-xl text-ink group-hover:text-sage-deep">{p.name}</span>
+                  <span className="h-card block text-xl text-ink group-hover:text-accent">{p.name}</span>
                   <span className="block truncate text-sm text-mute">{collectionBySlug(p.collection)?.name}</span>
                 </span>
               </Link>

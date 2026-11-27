@@ -31,7 +31,7 @@ export function Carousel({
   }, [measure]);
 
   const by = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: "smooth" });
-  const btn = "flex size-11 items-center justify-center border border-ink/30 text-ink transition-colors hover:bg-ink hover:text-ivory disabled:pointer-events-none disabled:opacity-30";
+  const btn = "flex size-11 items-center justify-center rounded-full border border-ink/30 text-ink transition-colors hover:bg-accent hover:text-white disabled:pointer-events-none disabled:opacity-30";
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>

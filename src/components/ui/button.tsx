@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export type Variant = "solid" | "sage" | "outline" | "ghost-light";
+export type Variant = "solid" | "dark" | "outline" | "ghost-light";
 type Common = { variant?: Variant; className?: string; children: React.ReactNode };
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap px-7 text-[0.78rem] font-medium uppercase tracking-[0.18em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50";
-export const buttonClass = (variant: Variant = "solid", className?: string) => cn(base, styles[variant], className);
+  "inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-label font-medium uppercase tracking-[0.16em] transition duration-300 motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:!scale-100";
 const styles: Record<Variant, string> = {
-  solid: "bg-ink text-ivory hover:bg-sage-deep",
-  sage: "bg-sage-deep text-ivory hover:bg-ink",
-  outline: "border border-ink/80 text-ink hover:bg-ink hover:text-ivory",
+  solid: "bg-accent text-white hover:bg-accent-hover",
+  dark: "bg-ink text-ivory hover:bg-night",
+  outline: "border border-ink/30 text-ink hover:border-accent hover:bg-accent hover:text-white",
   "ghost-light": "border border-ivory/60 text-ivory hover:bg-ivory hover:text-ink",
 };
+export const buttonClass = (variant: Variant = "solid", className?: string) => cn(base, styles[variant], className);
 
 export function Button({
   variant = "solid", className, children, ...rest

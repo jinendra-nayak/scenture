@@ -8,7 +8,7 @@ export function AnnouncementBar() {
     "Customization · Gifting · Hamper options available",
   ];
   return (
-    <div className="bg-sage-deep py-2.5 text-[0.75rem] uppercase tracking-[0.22em] text-ivory sm:text-[0.75rem]">
+    <div className="on-dark bg-accent py-2 text-[0.6875rem] uppercase tracking-[0.14em] sm:py-2.5 sm:tracking-[0.22em] text-ivory ">
       <Marquee items={items} speed={45} />
     </div>
   );

@@ -28,7 +28,7 @@ function stamp(content: Content, prev: Order | null): Order {
   return { ...content, id, createdAt: Date.now(), status: "pending" };
 }
 
-const edit = "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-sm underline underline-offset-4 hover:text-sage-deep";
+const edit = "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-sm underline underline-offset-4 hover:text-accent";
 
 export function ReviewView() {
   const router = useRouter();
@@ -41,7 +41,7 @@ export function ReviewView() {
   if (!isComplete(raw))
     return (
       <div className="flex flex-col items-center py-20 text-center">
-        <MapPin className="size-10 text-sage" strokeWidth={1} />
+        <MapPin className="size-10 text-accent" strokeWidth={1} />
         <p className="h-card mt-5 text-3xl text-ink">We need your delivery details</p>
         <p className="mt-2 text-mute">Add your name, mobile number and address to review the order.</p>
         <ButtonLink href="/checkout" className="mt-8">Add details</ButtonLink>
@@ -60,7 +60,7 @@ export function ReviewView() {
     router.push("/checkout/confirmation");
   };
 
-  const card = "border border-ink/15 bg-cream/50 p-5 sm:p-7";
+  const card = "rounded-card border border-ink/15 bg-cream/50 p-5 sm:p-7";
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
@@ -76,7 +76,7 @@ export function ReviewView() {
               const detail = [r.product.variants.length > 1 ? r.variant.label : null, r.line.fragrance ?? r.product.fragrance].filter(Boolean).join(" · ");
               return (
                 <li key={lineId(r.line)} className="flex gap-4 py-4">
-                  <span className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden bg-sand">
+                  <span className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden rounded-card bg-sand">
                     {img && <Image src={img.src} alt={img.alt} fill sizes="80px" className="object-cover" />}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -99,11 +99,11 @@ export function ReviewView() {
           </div>
           <div className="mt-4 grid gap-6 wrap-anywhere text-sm sm:grid-cols-2">
             <div className="flex gap-3">
-              <UserRound aria-hidden className="mt-0.5 size-5 shrink-0 text-sage-deep" strokeWidth={1.4} />
+              <UserRound aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.4} />
               <p className="min-w-0 text-mute"><span className="block text-ink">{customer.name}</span>+91 {customer.mobile}{customer.email && <span className="block">{customer.email}</span>}</p>
             </div>
             <div className="flex gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-sage-deep" strokeWidth={1.4} />
+              <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.4} />
               <address className="min-w-0 not-italic text-ink">{addressLines(customer).map((l) => <span key={l} className="block">{l}</span>)}</address>
             </div>
           </div>
@@ -116,12 +116,12 @@ export function ReviewView() {
         </motion.section>
       </div>
 
-      <motion.aside {...rise(2)} className="h-fit min-w-0 border border-ink/15 bg-ivory p-5 shadow-[0_30px_60px_-45px_rgb(38_35_31/0.5)] sm:p-7 lg:sticky lg:top-28 lg:col-span-5">
+      <motion.aside {...rise(2)} className="h-fit min-w-0 rounded-card border border-ink/15 bg-ivory p-5 shadow-[0_30px_60px_-45px_rgb(39_42_33/0.5)] sm:p-7 lg:sticky lg:top-28 lg:col-span-5">
         <h2 className="h-card text-2xl text-ink">Amount</h2>
         <div className="mt-5"><TotalsBlock {...totals} /></div>
         {/* place() swaps in the real order link on press; middle-click is ignored so the bare chat link is not used */}
         <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" onClick={place} onAuxClick={(e) => e.preventDefault()}
-          className={buttonClass("sage", "shine mt-6 w-full px-3 tracking-[0.12em] sm:tracking-[0.18em]")}>
+          className={buttonClass("solid", "shine mt-6 w-full px-3 tracking-[0.12em] sm:tracking-[0.18em]")}>
           <WhatsAppIcon className="size-[1.15rem] shrink-0" /> Place order on WhatsApp
         </a>
         <p className="mt-3 text-xs leading-relaxed text-mute">

@@ -1,25 +1,49 @@
 @import "tailwindcss";
 
+/* Design tokens. Every page takes colour, type, radius, spacing and shadow from here. */
 @theme inline {
-  /* Scenture palette: sage is taken from the logo, the rest from the brief */
-  --color-ivory: #f7f2e8;
-  --color-cream: #efe7d6;
-  --color-sand: #d9cbb0;
-  --color-bark: #5b4636;
-  --color-ink: #26231f;
-  --color-clay: #b8623f;
-  --color-gold: #b58e4b;
-  --color-sage: #818e70;
-  --color-sage-deep: #586448;
-  --color-mute: #7a7165;
+  /* Taken from the logo (logo/IMG-20250822-WA0001): sage #818e70 with cream #fefaee. */
+  --color-sage: #818e70;       /* the logo green: decoration and large shapes (too light for small text) */
+  /* creams */
+  --color-ivory: #fcf9ee;      /* page */
+  --color-cream: #f2eedd;      /* soft surface */
+  --color-sand: #dcd8c2;       /* image placeholder, borders */
+  /* olive neutrals */
+  --color-ink: #272a21;        /* text */
+  --color-bark: #4c553f;
+  --color-mute: #626653;       /* secondary text, AA on ivory and cream */
+  --color-night: #222819;      /* darkest sections: footer, hero */
+  /* accent: the logo sage deepened so white text passes AA (same green as logo-sage.png) */
+  --color-accent: #586448;
+  --color-accent-hover: #434d36;
+  --color-leaf: #c9d5ae;       /* pale sage, for use on dark backgrounds */
+  --color-clay: #a8432a;       /* errors, saved heart */
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+
+  /* type scale (fluid) */
+  --text-label: 0.78rem;
+  --text-hero: clamp(2.5rem, 8vw, 6.5rem);
+  --text-section: clamp(1.9rem, 4.6vw, 3.6rem);
+
+  --radius-field: 0.75rem;
+  --radius-card: 1.25rem;
+
+  --shadow-card: 0 28px 48px -30px rgb(48 58 32 / 0.45);
 }
 
+/* layout tokens */
+@utility shell { margin-inline: auto; max-width: 88rem; padding-inline: 1.25rem; @media (width >= 40rem) { padding-inline: 2rem; } }
+@utility section-y { padding-block: 3rem; @media (width >= 40rem) { padding-block: 5.5rem; } @media (width >= 64rem) { padding-block: 7rem; } }
+
 :root {
-  --background: #f7f2e8;
-  --foreground: #26231f;
+  --background: var(--color-ivory, #fcf9ee);
+  --foreground: #272a21;
+}
+
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--font-display), Georgia, serif; font-variant-numeric: lining-nums; line-height: 1.1; text-wrap: balance; }
 }
 
 html {
@@ -37,8 +61,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: #818e70; color: #f7f2e8; }
-:focus-visible { outline: 2px solid var(--color-sage-deep); outline-offset: 3px; }
+::selection { background: #586448; color: #fff; }
+:focus-visible { outline: 2px solid #586448; outline-offset: 3px; }
+/* light focus ring on dark surfaces */
+.on-dark :focus-visible { outline-color: #c9d5ae; }
 /* checkout fields show focus on their frame (border + ring), so no second outline inside it */
 .field-control:focus-visible { outline: none; }
 
@@ -49,13 +75,13 @@ body {
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--color-sage-deep);
+  color: var(--color-accent);
 }
 
 /* editorial headline scale */
 .h-hero, .h-section, .h-card { font-variant-numeric: lining-nums; }
-.h-hero { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 0.98; font-size: clamp(3.1rem, 9.2vw, 7.6rem); }
-.h-section { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.04; font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
+.h-hero { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 0.98; font-size: var(--text-hero); }
+.h-section { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.04; font-size: var(--text-section); }
 .h-card { font-family: var(--font-display), Georgia, serif; font-weight: 600; line-height: 1.1; }
 
 @keyframes marquee {
@@ -103,9 +129,6 @@ body {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  [class*="animate-[fadeUp"] { animation: none !important; }
-}
 
 /* iOS Safari zooms into any form control under 16px on focus; keep them at 16px on phones/tablets. */
 @media (max-width: 1023px) {
@@ -124,3 +147,24 @@ html::-webkit-scrollbar { display: none; }
 
 /* iPhone landscape: keep content clear of the notch / Dynamic Island and rounded corners. */
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* hero entrance and the slow breathing of its candle glow */
+.rise { animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes settle { from { scale: 1.08; } to { scale: 1; } }
+.settle { animation: settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+.breathe { animation: breathe 4.5s ease-in-out infinite; }
+
+/* the floating chat button steps aside while the full-screen menu (which has its own) is open */
+body[data-menu] .fab { display: none; }
+
+/* "Reduce motion": no looping, entrance or hover movement anywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Search, ShoppingBag } from "lucide-react";
 import { motion } from "motion/react";
 import { InstagramIcon } from "@/components/ui/icons";
@@ -40,7 +41,10 @@ export function Header() {
   };
   const closeMenu = useCallback(() => setMenu(false), []);
 
-  const icon = "relative -m-1 flex size-11 items-center justify-center text-ink transition-colors hover:text-sage-deep";
+  const overHero = usePathname() === "/" && !scrolled;
+  const onDark = overHero || menu; // photo or green menu behind the bar
+  const tone = onDark ? "text-ivory hover:text-leaf" : "text-ink hover:text-accent";
+  const icon = cn("relative -m-1 flex size-11 items-center justify-center rounded-full transition-colors", tone);
 
   return (
     <>
@@ -48,30 +52,31 @@ export function Header() {
         ref={bar}
         className={cn(
           "sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-500",
-          scrolled ? "border-b border-ink/10 bg-ivory/92 backdrop-blur-md" : "border-b border-transparent bg-ivory",
+          scrolled && !menu ? "border-b border-ink/10 bg-ivory/92 shadow-[0_10px_30px_-24px_rgb(48_58_32/0.5)] backdrop-blur-md" : "border-b border-transparent",
+          onDark ? "on-dark bg-transparent" : !scrolled && "bg-ivory",
         )}
       >
-        <div className={cn("mx-auto grid max-w-[88rem] grid-cols-[1fr_auto_1fr] items-center px-4 transition-[height] duration-500 sm:px-8", scrolled ? "h-[4.25rem]" : "h-[4.75rem] sm:h-[5.5rem]")}>
+        <div className={cn("mx-auto grid max-w-[88rem] grid-cols-[1fr_auto_1fr] items-center px-4 transition-[height] duration-500 sm:px-8", scrolled ? "h-[3.75rem] sm:h-[4.25rem]" : "h-[4.25rem] sm:h-[5.5rem]")}>
           <div className="flex items-center">
             <button
               ref={toggle} type="button" aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? "Close menu" : "Open menu"}
               onClick={() => (menu ? closeMenu() : openMenu())}
-              className="group relative -m-1 flex min-h-11 items-center gap-3 p-1 text-ink transition-colors hover:text-sage-deep lg:pr-3"
+              className={cn("group relative -m-1 flex min-h-11 items-center gap-3 rounded-full p-1 transition-colors lg:pr-3", tone)}
             >
               <span className="flex size-11 items-center justify-center"><MenuIcon open={menu} /></span>
-              <span className="relative hidden h-5 w-12 overflow-hidden text-[0.78rem] uppercase tracking-[0.18em] lg:block" aria-hidden>
+              <span className="relative hidden h-5 w-12 overflow-hidden text-label uppercase tracking-[0.18em] lg:block" aria-hidden>
                 <span className={cn("absolute inset-0 transition-transform duration-500 ease-out", menu ? "-translate-y-full" : "")}>Menu</span>
                 <span className={cn("absolute inset-0 translate-y-full transition-transform duration-500 ease-out", menu ? "translate-y-0" : "")}>Close</span>
               </span>
             </button>
-            <Link href="/shop" className="group relative hidden py-3 pl-4 text-[0.78rem] uppercase tracking-[0.18em] text-ink lg:block">
+            <Link href="/shop" className={cn("group relative hidden py-3 pl-4 text-label uppercase tracking-[0.18em] transition-colors lg:block", tone)}>
               Shop
-              <span className="absolute inset-x-0 -bottom-0.5 left-4 h-px origin-left scale-x-0 bg-sage-deep transition-transform duration-500 group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 left-4 h-px origin-left scale-x-0 bg-current transition-transform duration-500 group-hover:scale-x-100" />
             </Link>
           </div>
 
           <Link href="/" aria-label="Scenture home" className="justify-self-center">
-            <Image src="/brand/logo-sage.png" alt="Scenture" width={620} height={698} priority className={cn("w-auto transition-[height] duration-500", scrolled ? "h-12" : "h-14 sm:h-16")} />
+            <Image src={onDark ? "/brand/logo-cream.png" : "/brand/logo-sage.png"} alt="Scenture" width={620} height={698} priority className={cn("w-auto transition-[height] duration-500", scrolled ? "h-11 sm:h-12" : "h-[3.25rem] sm:h-16")} />
           </Link>
 
           <div className="flex items-center justify-end gap-0.5">
@@ -85,7 +90,7 @@ export function Header() {
               <ShoppingBag className="size-[1.3rem]" strokeWidth={1.4} />
               {count > 0 && (
                 <motion.span key={count} initial={{ scale: 1.7 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 14 }}
-                  className="absolute right-0.5 top-1 flex min-w-[1.15rem] items-center justify-center rounded-full bg-sage-deep px-1 text-[0.75rem] font-medium leading-[1.15rem] text-ivory" aria-hidden>
+                  className={cn(onDark ? "bg-ivory text-accent" : "bg-accent text-ivory", "absolute right-0.5 top-1 flex min-w-[1.15rem] items-center justify-center rounded-full px-1 text-xs font-medium leading-[1.15rem]")} aria-hidden>
                   {count}
                 </motion.span>
               )}

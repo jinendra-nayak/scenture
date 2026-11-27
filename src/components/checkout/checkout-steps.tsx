@@ -22,7 +22,7 @@ export function CheckoutSteps({ current }: { current: 0 | 1 | 2 | 3 | 4 }) {
     <nav aria-label="Checkout progress" className="mx-auto w-full max-w-2xl">
       <div className="relative">
         <div aria-hidden className="absolute inset-x-[10%] top-4 h-px bg-ink/15">
-          <motion.div className="h-full bg-gold" initial={{ width: pct(current - 1) }} animate={{ width: pct(current) }} transition={{ duration: 0.9, ease }} />
+          <motion.div className="h-full bg-sage" initial={{ width: pct(current - 1) }} animate={{ width: pct(current) }} transition={{ duration: 0.9, ease }} />
         </div>
         <ol className="relative grid grid-cols-5">
           {STEPS.map((s, i) => {
@@ -36,13 +36,13 @@ export function CheckoutSteps({ current }: { current: 0 | 1 | 2 | 3 | 4 }) {
                     initial={false} animate={{ scale: active ? 1.1 : 1 }}
                     className={cn(
                       "flex size-8 items-center justify-center rounded-full border text-xs transition-colors duration-500",
-                      past ? "border-sage-deep bg-sage-deep text-ivory" : active ? "border-ink bg-ink text-ivory" : "border-ink/25 bg-ivory text-mute",
+                      past ? "border-accent bg-accent text-ivory" : active ? "border-night bg-night text-leaf" : "border-ink/25 bg-ivory text-mute",
                     )}
                   >
                     {past ? <Check className="size-4" strokeWidth={2} /> : i + 1}
                   </motion.span>
                 </span>
-                <span className={cn("mt-2 block text-[0.65rem] uppercase tracking-[0.1em] sm:text-xs sm:tracking-[0.16em]", active || past ? "text-ink" : "text-mute")}>{s.label}</span>
+                <span className={cn("mt-2 block text-[0.6875rem] uppercase tracking-[0.02em] sm:text-xs sm:tracking-[0.16em]", active || past ? "text-ink" : "text-mute")}>{s.label}</span>
               </>
             );
             const cls = "flex flex-col items-center";

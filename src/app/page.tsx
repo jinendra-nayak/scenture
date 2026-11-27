@@ -1,11 +1,11 @@
 import { Hero } from "@/components/home/hero";
+import { Intro } from "@/components/home/intro";
+import { ShopByScent } from "@/components/home/shop-by-scent";
 import { NewArrivals } from "@/components/home/new-arrivals";
-import { Ribbon } from "@/components/home/ribbon";
-import { CollectionGrid } from "@/components/home/collection-grid";
 import { FeaturedProducts } from "@/components/home/featured-products";
 import { BrandStory } from "@/components/home/brand-story";
-import { FeaturedExperience } from "@/components/home/featured-experience";
-import { LifestyleGallery } from "@/components/home/lifestyle-gallery";
+import { HowWeMake } from "@/components/home/how-we-make";
+import { Benefits } from "@/components/home/benefits";
 import { InstagramSection } from "@/components/home/instagram-section";
 
 /* No customer-reviews section on purpose: no review data exists, and none is invented. */
@@ -13,13 +13,13 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Intro />
+      <ShopByScent />
       <NewArrivals />
-      <CollectionGrid />
-      <Ribbon />
       <FeaturedProducts />
+      <HowWeMake />
       <BrandStory />
-      <FeaturedExperience />
-      <LifestyleGallery />
+      <Benefits />
       <InstagramSection />
     </>
   );

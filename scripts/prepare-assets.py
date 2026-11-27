@@ -66,6 +66,28 @@ PRODUCTS = {
 }
 
 
+def confirmation_candle():
+    """Crop of the unlit Lavender Dream jar for the order confirmation page. The flame is drawn on top in
+    src/components/checkout/candle-art.tsx, whose wick coordinates depend on this exact crop."""
+    im = ImageOps.exif_transpose(Image.open(RAW / "Lavender Dream" / "IMG20250824112422.jpg")).convert("RGB")
+    im = im.crop((389, 1481, 2389, 3981)).resize((960, 1200), Image.LANCZOS)
+    im.save(PUB / "brand" / "candle-lavender.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+
+
+def whatsapp_icon():
+    """scenture data/image.png has its "transparent" checkerboard painted in, so key out everything that is not green."""
+    src = Image.open(RAW / "image.png").convert("RGB")
+    green = (0, 187, 56)
+    alpha = Image.new("L", src.size)
+    # how green a pixel is: 0 for the grey/white squares, 255 for the solid icon, in between on its smooth edge
+    alpha.putdata([min(255, max(0, (g - r - 4) * 255 // 170)) for r, g, b in src.getdata()])
+    icon = Image.new("RGBA", src.size, green + (0,))
+    icon.putalpha(alpha)
+    icon = icon.crop(alpha.point(lambda v: 255 if v > 20 else 0).getbbox())
+    icon.thumbnail((192, 192), Image.LANCZOS)
+    icon.save(PUB / "brand" / "whatsapp.png", optimize=True)
+
+
 def photos():
     manifest = {}
     for slug, (folder, files) in PRODUCTS.items():
@@ -140,4 +162,6 @@ def videos():
 if __name__ == "__main__":
     logo()
     photos()
+    confirmation_candle()
+    whatsapp_icon()
     videos()

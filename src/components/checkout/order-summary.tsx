@@ -18,7 +18,7 @@ export function OrderSummary() {
   const [open, setOpen] = useState(false);
   const totals = totalsFor(total, site.shippingFee);
   return (
-    <div className="border border-ink/15 bg-cream/50 p-5 sm:p-7">
+    <div className="rounded-card border border-ink/15 bg-cream/50 p-5 sm:p-7">
       <button type="button" aria-expanded={open} aria-controls="summary-body" onClick={() => setOpen((o) => !o)} className="flex min-h-11 w-full items-center justify-between gap-4 lg:hidden">
         <span className="flex items-center gap-2 text-sm text-ink">
           Order summary ({count}) <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
@@ -34,7 +34,7 @@ export function OrderSummary() {
               const detail = [r.product.variants.length > 1 ? r.variant.label : null, r.line.fragrance ?? r.product.fragrance].filter(Boolean).join(" · ");
               return (
                 <li key={lineId(r.line)} className="flex gap-3">
-                  <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden bg-sand">
+                  <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-card bg-sand">
                     {img && <Image src={img.src} alt="" fill sizes="56px" className="object-cover" />}
                   </span>
                   <span className="min-w-0 flex-1 text-sm">
@@ -48,7 +48,7 @@ export function OrderSummary() {
             })}
           </ul>
           <div className="border-t border-ink/15 pt-4"><TotalsBlock {...totals} /></div>
-          <Link href="/cart" className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-sage-deep">Edit bag</Link>
+          <Link href="/cart" className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-accent">Edit bag</Link>
         </div>
       </div>
     </div>
